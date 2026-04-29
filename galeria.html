@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Nomofobia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/galeria/estilos.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+</head>
+<body>
+
+    <div id="navbar-placeholder"></div>
+
+    <main class="content-section">
+        <header class="gallery-header">
+            <h1>GALERÍA</h1>
+            <h2>Nomofobia en el arte: una mirada contemporánea</h2>
+            <div class="separator"></div>
+            <p class="intro-text">
+                En estas obras, la nomofobia el miedo a estar sin el teléfono móvil se transforma en expresión artística que refleja una realidad cada vez más presente en los adolescentes.
+            </p>
+        </header>
+
+        <section class="art-exhibition">
+            <div class="art-card clickable-card" data-id="1" data-images="5" data-title="El Graffiti">
+                <h3>01. El Graffiti</h3>
+                <p>Plasma este fenómeno de forma cruda y urbana: muros que gritan ansiedad, dependencia y soledad, mostrando cómo la conexión digital puede convertirse en aislamiento emocional.</p>
+            </div>
+
+            <div class="art-card clickable-card" data-id="2" data-images="5" data-title="La Escultura">
+                <h3>02. La Escultura</h3>
+                <p>Le da cuerpo al problema, congelando en figuras el peso invisible de la adicción, la desesperación y la pérdida de libertad, como si el tiempo se detuviera en el momento exacto del encierro tecnológico.</p>
+            </div>
+
+            <div class="art-card clickable-card" data-id="3" data-images="5" data-title="El Arte Abstracto">
+                <h3>03. El Arte Abstracto</h3>
+                <p>Traduce la nomofobia en sensaciones: caos, saturación, vacío y ruido visual que simbolizan la mente atrapada entre notificaciones, comparaciones y necesidad constante de conexión.</p>
+            </div>
+
+            <div class="art-card clickable-card" data-id="4" data-images="5" data-title="El Arte Pictórico">
+                <h3>04. El Arte Pictórico</h3>
+                <p>Presenta escenas más realistas y emocionales: adolescentes iluminados por la luz de sus pantallas, rodeados de personas pero sintiéndose solos, capturando silencios, miradas y momentos cotidianos donde la desconexión humana se vuelve evidente.</p>
+            </div>
+        </section>
+
+        <section class="reflection-section">
+            <p>Cada pieza invita a reflexionar: <strong>¿estamos usando la tecnología… o ella nos está usando a nosotros?</strong></p>
+            <p>La nomofobia no es solo un hábito, sino una señal de cómo nuestra forma de relacionarnos está cambiando. A través de estos estilos artísticos, se hace visible lo que muchas veces pasa desapercibido: la ansiedad al desconectarnos, la necesidad de aprobación y la soledad que puede existir incluso estando “conectados”.</p>
+            <p>Estas obras no buscan rechazar la tecnología, sino cuestionar el lugar que ocupa en nuestra vida diaria. Nos invitan a detenernos un momento, a observarnos y a preguntarnos qué estamos dejando de vivir por estar mirando una pantalla.</p>
+            <p class="highlight">Al final, el verdadero equilibrio no está en desconectarse por completo, sino en aprender a reconectar con lo que realmente importa: las personas, el presente y nosotros mismos.</p>
+        </section>
+
+        <section class="video-section">
+            <h2>NOMOFOBIA COMO ARTE AUDIOVISUAL</h2>
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube-nocookie.com/embed/TmtxA0UlQs0?rel=0" 
+                    title="Nomofobia como arte audiovisual" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <div id="mobile-tooltip" class="mobile-tooltip">
+            Click a la tarjeta para ver más
+            <button id="close-tooltip">&times;</button>
+        </div>
+    </main>
+
+    <div id="ig-modal" class="modal-overlay">
+        <div class="ig-post">
+            
+            <div class="ig-header">
+                <div class="ig-header-left">
+                    <div class="ig-avatar">N</div>
+                    <div class="ig-header-info">
+                        <span class="ig-username">nomofobia_project</span>
+                        <span class="ig-location">Exposición Virtual</span>
+                    </div>
+                </div>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="ig-carousel-container">
+                <div class="progress-bar-container">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <button class="ig-arrow prev-arrow">&#10094;</button>
+                <button class="ig-arrow next-arrow">&#10095;</button>
+
+                <div class="ig-slides" id="ig-slides"></div>
+                
+                <div class="ig-dots" id="ig-dots"></div>
+            </div>
+
+            <div class="ig-footer">
+                <div class="ig-actions">
+                    <svg id="like-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </div>
+                <div class="ig-caption">
+                    <strong>nomofobia_project</strong> <span id="ig-caption-text">Descripción</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        MORALES HERNANDEZ ANGEL LEONARDO
+    </footer>
+
+    <script src="js/components/navbar.js"></script>
+    <script src="js/galeria/script.js"></script>
+</body>
+</html>

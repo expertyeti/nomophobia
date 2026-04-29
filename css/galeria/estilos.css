@@ -1,0 +1,116 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+:root { --bg-color: #000000; --text-color: #ffffff; --text-muted: #888888; --border-color: rgba(255, 255, 255, 0.15); }
+
+body { background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%); background-attachment: fixed; color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+body.no-scroll { overflow: hidden; }
+
+.content-section { padding: 9rem 5% 4rem 5%; max-width: 1000px; margin: 0 auto; min-height: calc(100vh - 80px); position: relative; }
+
+.gallery-header { text-align: center; margin-bottom: 4rem; }
+.gallery-header h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; letter-spacing: -2px; margin-bottom: 0.5rem; }
+.gallery-header h2 { font-size: 1.5rem; font-weight: 300; color: var(--text-muted); margin-bottom: 2rem; }
+.separator { width: 60px; height: 4px; background-color: #ffffff; margin: 0 auto 2rem auto; border-radius: 2px; }
+.intro-text { font-size: 1.25rem; font-weight: 300; max-width: 800px; margin: 0 auto; color: #dddddd; }
+
+.art-exhibition { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
+
+.clickable-card { background: rgba(10, 10, 10, 0.6); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 8px; backdrop-filter: blur(10px); transition: transform 0.3s ease, border-color 0.3s ease; cursor: pointer; position: relative; overflow: hidden; }
+.clickable-card::before { content: 'Abrir Galería'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: white; padding: 0.8rem 1.5rem; border-radius: 25px; font-weight: 700; font-size: 0.95rem; opacity: 0; transition: opacity 0.3s ease; z-index: 10; border: 1px solid white; pointer-events: none; }
+.clickable-card:hover { transform: translateY(-5px); border-color: #ffffff; }
+.clickable-card:hover::before { opacity: 1; }
+.clickable-card:hover h3, .clickable-card:hover p, .clickable-card:hover .card-preview { opacity: 0.4; }
+
+.card-preview { width: 100%; height: 220px; position: relative; overflow: hidden; border-radius: 6px; margin-bottom: 1.5rem; background: #050505; border: 1px solid rgba(255, 255, 255, 0.05); transition: opacity 0.3s ease; }
+.preview-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease-in-out; }
+.preview-img.active { opacity: 1; }
+
+.clickable-card h3 { font-size: 1.3rem; margin-bottom: 1rem; font-weight: 700; color: #ffffff; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 0.5rem; transition: opacity 0.3s; }
+.clickable-card p { color: var(--text-muted); font-size: 1.05rem; font-weight: 300; transition: opacity 0.3s; }
+
+.reflection-section { padding: 3rem; background: rgba(255, 255, 255, 0.02); border-left: 4px solid #ffffff; margin-bottom: 5rem; }
+.reflection-section p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 1.5rem; font-weight: 300; }
+.reflection-section p:last-child { margin-bottom: 0; }
+.reflection-section strong { color: #ffffff; font-weight: 700; }
+.reflection-section .highlight { font-size: 1.25rem; color: #ffffff; font-style: italic; }
+
+.video-section { text-align: center; }
+.video-section h2 { font-size: 2rem; font-weight: 700; margin-bottom: 2rem; letter-spacing: -1px; }
+.video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border: 1px solid var(--border-color); border-radius: 8px; background: #0a0a0a; }
+.video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.site-footer { padding: 2rem 5%; text-align: right; font-size: 0.9rem; font-weight: 400; color: #555555; border-top: 1px solid var(--border-color); background: #000000; }
+
+/* =========================================
+   VENTANA MODAL INSTAGRAM STYLE 
+   ========================================= */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); z-index: 2000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease; }
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.ig-post { display: flex; flex-direction: column; background: #111111; width: 100%; max-width: 500px; max-height: 90vh; border-radius: 12px; border: 1px solid var(--border-color); transform: scale(0.9); transition: transform 0.3s ease; box-shadow: 0 10px 40px rgba(0,0,0,0.8); overflow: hidden; }
+.modal-overlay.active .ig-post { transform: scale(1); }
+
+.ig-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); flex-shrink: 0; }
+.ig-header-left { display: flex; align-items: center; }
+.ig-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(45deg, #ffffff, #888888); display: flex; justify-content: center; align-items: center; color: black; font-weight: 900; font-size: 14px; margin-right: 12px; }
+.ig-header-info { display: flex; flex-direction: column; }
+.ig-username { font-size: 0.9rem; font-weight: 700; color: #ffffff; }
+.ig-location { font-size: 0.75rem; color: var(--text-muted); }
+
+.close-modal { font-size: 2rem; color: white; background: none; border: none; cursor: pointer; line-height: 1; transition: color 0.2s; }
+.close-modal:hover { color: var(--text-muted); }
+
+.ig-carousel-container { position: relative; width: 100%; height: 60vh; background: #000; overflow: hidden; display: flex; align-items: center; flex-grow: 1; }
+.progress-bar-container { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.2); z-index: 10; }
+.progress-fill { height: 100%; width: 0%; background: #ffffff; }
+
+.ig-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 1rem; cursor: pointer; z-index: 20; opacity: 0; transition: opacity 0.3s, background 0.3s; display: flex; align-items: center; justify-content: center; }
+.ig-arrow:hover { background: rgba(0,0,0,0.8); }
+.ig-carousel-container:hover .ig-arrow { opacity: 1; }
+.prev-arrow { left: 10px; }
+.next-arrow { right: 10px; }
+
+.ig-slides { display: flex; width: 100%; height: 100%; transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.ig-slides img { width: 100%; height: 100%; object-fit: contain; flex-shrink: 0; }
+
+.ig-dots { position: absolute; bottom: 15px; left: 0; width: 100%; display: flex; justify-content: center; gap: 6px; z-index: 10; }
+.ig-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: background 0.3s; }
+.ig-dot.active { background: #ffffff; }
+
+.ig-footer { padding: 12px 16px; flex-shrink: 0; }
+.ig-actions { display: flex; gap: 16px; margin-bottom: 10px; }
+
+/* Transiciones para los íconos de interacción */
+.ig-actions svg { width: 24px; height: 24px; color: #ffffff; cursor: pointer; transition: transform 0.2s, color 0.2s, fill 0.2s; }
+.ig-actions svg:hover { color: var(--text-muted); }
+
+/* Clase activa cuando el usuario le da Like */
+.ig-actions svg.liked { color: #ff3040; fill: #ff3040; animation: popHeart 0.3s ease-in-out; }
+
+/* Animación del Corazón */
+@keyframes popHeart {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.ig-caption { font-size: 0.9rem; color: #ffffff; line-height: 1.4; }
+.ig-caption strong { font-weight: 700; }
+
+/* =========================================
+   TOOLTIP MÓVIL
+   ========================================= */
+.mobile-tooltip { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #ffffff; color: #000000; padding: 10px 20px; border-radius: 30px; font-size: 0.95rem; font-weight: 700; z-index: 1500; display: none; align-items: center; gap: 12px; box-shadow: 0 4px 20px rgba(255,255,255,0.2); animation: bounceTooltip 2s infinite; }
+.mobile-tooltip.show { display: flex; }
+.mobile-tooltip button { background: none; border: none; color: #000000; font-size: 1.5rem; cursor: pointer; line-height: 1; padding-bottom: 2px; }
+
+@keyframes bounceTooltip { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -10px); } }
+
+@media (min-width: 769px) { .mobile-tooltip { display: none !important; } }
+
+@media (max-width: 768px) {
+    .content-section { padding-top: 7rem; }
+    .art-exhibition { grid-template-columns: 1fr; }
+    .ig-post { max-width: 95%; max-height: 85vh; border-radius: 8px; }
+    .ig-arrow { opacity: 1; width: 28px; height: 28px; }
+    .ig-carousel-container { height: 50vh; }
+}

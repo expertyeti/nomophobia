@@ -1,0 +1,168 @@
+/* Reseteo y variables globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --text-muted: #888888;
+    --border-color: rgba(255, 255, 255, 0.15);
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* --- Contenedor Principal del Artículo --- */
+.content-section {
+    padding: 10rem 5% 6rem 5%; 
+    max-width: 900px; /* Aumentado ligeramente para acomodar imágenes flotantes */
+    margin: 0 auto;
+    min-height: calc(100vh - 80px); 
+}
+
+/* --- Encabezado del Artículo --- */
+.article-header {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.article-header h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+}
+
+.separator {
+    width: 60px;
+    height: 4px;
+    background-color: #ffffff;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* --- Cuerpo del Artículo --- */
+.article-body {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem; /* Separación mayor para dar aire a las imágenes flotantes */
+}
+
+.article-body p {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Clearfix: Asegura que el párrafo envuelva a la imagen flotante */
+.article-body p::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Estilo para el párrafo introductorio */
+.article-body p.lead-text {
+    font-size: 1.35rem;
+    color: #ffffff;
+    font-weight: 400;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--border-color);
+}
+
+/* Resaltar palabras clave */
+.article-body strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.article-body em {
+    color: #ffffff;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* --- Estilos para las Imágenes Alternadas --- */
+.img-left {
+    float: left;
+    margin: 0.5rem 2rem 1rem 0; /* Margen a la derecha y abajo */
+    max-width: 380px; 
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease;
+}
+
+.img-right {
+    float: right;
+    margin: 0.5rem 0 1rem 2rem; /* Margen a la izquierda y abajo */
+    max-width: 380px; 
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.3s ease;
+}
+
+/* Efecto sutil al pasar el mouse */
+.img-left:hover,
+.img-right:hover {
+    transform: scale(1.02);
+    border-color: #ffffff;
+}
+
+/* --- Footer --- */
+.site-footer {
+    padding: 2rem 5%;
+    text-align: right; 
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #555555;
+    border-top: 1px solid var(--border-color);
+    background: #000000;
+}
+
+/* --- Responsividad para Tablets y Móviles --- */
+@media (max-width: 768px) {
+    .content-section {
+        padding-top: 8rem; 
+    }
+    
+    .article-body p.lead-text {
+        font-size: 1.2rem;
+        padding-left: 1rem;
+    }
+    
+    .article-body p {
+        font-size: 1.05rem;
+        text-align: left; /* Justificado en móvil es difícil de leer */
+    }
+
+    /* Las imágenes dejan de flotar y se centran */
+    .img-left, 
+    .img-right {
+        float: none;
+        display: block;
+        margin: 0 auto 1.5rem auto;
+        max-width: 100%;
+    }
+}

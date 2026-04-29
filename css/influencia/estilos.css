@@ -1,0 +1,170 @@
+/* Reseteo y variables globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-glass: rgba(255, 255, 255, 0.15);
+    --bg-glass: rgba(15, 15, 15, 0.6);
+}
+
+body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+    background-attachment: fixed;
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* --- Contenedor Principal --- */
+.content-section {
+    padding: 8rem 5% 4rem 5%; 
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: calc(100vh - 80px);
+}
+
+/* --- Efecto Glassmorphism (Cristal) --- */
+.glass-panel {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* --- Encabezado --- */
+.header-section {
+    text-align: center;
+    padding: 3rem 2rem;
+    margin-bottom: 3rem;
+}
+
+.header-section h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+}
+
+.header-section p {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.separator {
+    width: 50px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* --- Cuadrícula Masonry --- */
+.masonry-grid {
+    /* Magia de CSS puro para efecto Pinterest */
+    column-count: 3;
+    column-gap: 2rem;
+}
+
+/* --- Cajas Individuales de la Infografía --- */
+.caja {
+    /* Evita que una tarjeta se parta a la mitad entre dos columnas */
+    break-inside: avoid;
+    display: inline-block;
+    width: 100%;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.caja:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.caja h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.5rem;
+}
+
+.caja p {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* Estilo para las imágenes dentro de las cajas */
+.caja img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Estilo para las listas */
+.caja ul, .caja ol {
+    margin-left: 1.5rem;
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+.caja li {
+    margin-bottom: 0.75rem;
+}
+
+.caja strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* --- Footer --- */
+.site-footer {
+    padding: 2rem 5%;
+    text-align: right; 
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #555555;
+    border-top: 1px solid var(--border-glass);
+    background: #000000;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 1024px) {
+    .masonry-grid {
+        column-count: 2; /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .content-section {
+        padding-top: 6rem;
+    }
+
+    .masonry-grid {
+        column-count: 1; /* 1 columna en celulares */
+    }
+    
+    .caja {
+        padding: 1.5rem;
+    }
+}
